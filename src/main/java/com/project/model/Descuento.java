@@ -3,9 +3,23 @@ package com.project.model;
 import java.math.BigDecimal;
 import java.util.List;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name= "descuento")
 public class Descuento {
+    @Id
+    @GeneratedValue(strategy= GenerationType.AUTO)
     private Integer numeroDescuento;
+
+    @Column(precision=10,scale=2)
     private BigDecimal porcentaje;
+
     private int minCurso;
     private List<Estudiante> estudiantes;
 

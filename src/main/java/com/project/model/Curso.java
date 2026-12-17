@@ -2,13 +2,42 @@ package com.project.model;
 import java.math.BigDecimal;
 import java.util.List;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "curso")
 public class Curso {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int numeroDeCurso;
     private String nombre;
+
+    @Enumerated(EnumType.STRING)
     private Materia materia;
+
+    @Column(precision=10,scale=2)
     private BigDecimal valor;
+
+    @Embedded
     private Duracion duracion;
+
+    @ManyToOne
+    @JoinColumn(name= "profesor_id", nullable=false)
     private Profesor profesor;
+
+    @OneToMany(mappedBy="curso")
     private List<Inscripcion> inscripciones;
 
     public Curso() {}

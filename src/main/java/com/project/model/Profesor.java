@@ -2,9 +2,21 @@ package com.project.model;
 import java.math.BigDecimal;
 import java.util.List;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "profesor")
 public class Profesor extends Persona {
+    @Column(precision=10,scale=2)
     private BigDecimal margenGanancia;
+
+    @OneToMany(mappedBy = "profesor")
     private List<ClaseParticular> clasesParticulares;
+
+    @OneToMany(mappedBy = "profesor")
     private List<Curso> cursos;
 
     public Profesor(){}
@@ -18,9 +30,7 @@ public class Profesor extends Persona {
     // Logica de negocio
     public void calcularMargeDeGanancia(){
         for (ClaseParticular claseParticular: clasesParticulares){
-            if (claseParticular.getValorTotal() == null){
-                claseParticular.calcularValorTotal();
-            }
+            claseParticular.calcularValorTotal();
             BigDecimal valorClaseParticular = claseParticular.getValorTotal();
             margenGanancia = margenGanancia.add(valorClaseParticular);
         }

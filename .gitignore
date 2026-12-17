@@ -1,2 +1,3 @@
 # Clases o atributos que seran ocultos por gitignore
 .env
+AGENTS.md

@@ -3,6 +3,9 @@ package com.project.model;
 import java.time.LocalDate;
 import java.time.Period;
 
+import jakarta.persistence.Embeddable;
+
+@Embeddable
 public class Duracion {
     private LocalDate inicio;
     private LocalDate fin;

@@ -1,18 +1,48 @@
 package com.project.model;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name="clases_particular")
 public class ClaseParticular {
+    @Id
+    @GeneratedValue(strategy=GenerationType.AUTO)
     private int numeroDeClase;
+
+    @Enumerated(EnumType.STRING)
     private Materia materia;
+
     private int horaDeClases;
+
+    @Column(precision = 10, scale = 2)
     private BigDecimal valorPorHora;
+
+    @Column(precision = 10, scale = 2)
     private BigDecimal valorTotal;
+
+    @ManyToOne
+    @JoinColumn(name = "profesor_id", nullable = false)
     private List<Estudiante> estudiantes;
+    
+    @OneToMany(mappedBy="ClasesParticulares")
     private Profesor profesor;
     
-    public ClaseParticular(){}
+    public ClaseParticular(){this.estudiantes = new ArrayList<>();}
 
     public ClaseParticular(List<Estudiante> estudiantes, 
                             int horaDeClases, 

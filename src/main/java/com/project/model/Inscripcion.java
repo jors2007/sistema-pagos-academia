@@ -2,10 +2,32 @@ package com.project.model;
 
 import java.time.LocalDate;
 
+import org.hibernate.annotations.ManyToAny;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "inscripciones")
 public class Inscripcion {
+
+    @Id
+    @GeneratedValue(strategy=GenerationType.AUTO)
     private Integer numeroInscripcion;
+
     private LocalDate fecha;
+
+    @ManyToOne
+    @JoinColumn(name="estudiante_id", nullable=false)
     public Estudiante estudiante;
+
+    @ManyToOne
+    @JoinColumn(name="curso_id", nullable=false)
     public Curso curso;
 
     public Inscripcion() {}
